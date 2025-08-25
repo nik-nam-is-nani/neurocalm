@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Games Hub - NeuroCalm</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Therapeutic mini-games designed for neurodiversity support. Play, learn, and grow with games tailored to your unique brain." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fneurocalm8082back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background text-text-primary overflow-x-hidden">
+    <!-- Dark Mode Toggle -->
+    <div id="darkModeToggle" class="fixed top-4 right-40 z-50 bg-surface rounded-xl p-3 shadow-organic cursor-pointer">
+        <svg id="darkIcon" class="w-6 h-6 text-text-primary hidden" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+        </svg>
+        <svg id="lightIcon" class="w-6 h-6 text-text-primary" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 01-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/>
+        </svg>
+    </div>
+
+    <!-- Sensory Mode Toggle -->
+    <div id="sensoryToggle" class="fixed top-4 right-4 z-50 bg-surface rounded-xl p-3 shadow-organic">
+        <div class="flex items-center gap-2">
+            <span class="text-sm font-medium text-text-secondary">Sensory Mode:</span>
+            <select id="sensoryModeSelect" class="bg-transparent text-sm font-medium text-primary focus:outline-none cursor-pointer">
+                <option value="standard">Standard</option>
+                <option value="high-contrast">High Contrast</option>
+                <option value="reduced-motion">Reduced Motion</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="relative z-40 bg-background/95 backdrop-blur-sm border-b border-border-light">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-10 w-10" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="18" fill="#4A90A4" opacity="0.1"/>
+                            <path d="M12 20c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" stroke="#4A90A4" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="20" cy="16" r="2" fill="#7FB069"/>
+                            <path d="M16 24c1.1-1.3 2.5-2 4-2s2.9 0.7 4 2" stroke="#F4A261" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-bold text-primary">NeuroCalm</h1>
+                        <p class="text-xs text-text-secondary">Your Digital Sanctuary</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="sensory_adaptive_homepage.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Home</a>
+                        <a href="interactive_games_hub.html" class="text-primary font-medium px-3 py-2 rounded-lg bg-primary-50">Games</a>
+                        <a href="learning_sanctuary.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Learn</a>
+                        <a href="personal_wellness_dashboard.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Dashboard</a>
+                        <a href="professional_connect.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Connect</a>
+                        <a href="family_caregiver_hub.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Family Hub</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn" class="text-text-secondary hover:text-primary p-2 rounded-lg hover:bg-primary-50 transition-all duration-300">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="md:hidden hidden bg-surface border-t border-border">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="sensory_adaptive_homepage.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Home</a>
+                <a href="interactive_games_hub.html" class="block text-primary font-medium px-3 py-2 rounded-lg bg-primary-50">Games</a>
+                <a href="learning_sanctuary.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Learn</a>
+                <a href="personal_wellness_dashboard.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Dashboard</a>
+                <a href="professional_connect.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Connect</a>
+                <a href="family_caregiver_hub.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Family Hub</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Floating Geometric Background -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div id="floatingShape1" class="absolute top-20 left-10 w-32 h-32 bg-accent-100 rounded-full opacity-30 animate-pulse"></div>
+        <div id="floatingShape2" class="absolute top-40 right-20 w-24 h-24 bg-secondary-100 rounded-lg opacity-25 transform rotate-45"></div>
+        <div id="floatingShape3" class="absolute bottom-32 left-1/4 w-20 h-20 bg-primary-100 rounded-full opacity-20"></div>
+        <div id="floatingShape4" class="absolute bottom-20 right-1/3 w-28 h-28 bg-accent-50 rounded-lg opacity-30 transform -rotate-12"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-16">
+        <!-- Hero Section -->
+        <section class="py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
+                        Your <span class="text-gradient-primary">Therapeutic Playground</span>
+                    </h1>
+                    <p class="text-xl text-text-secondary max-w-3xl mx-auto leading-relaxed">
+                        Games designed for your unique brain. Build skills, find calm, and celebrate every victory—no matter how small.
+                    </p>
+                </div>
+
+                <!-- Personal Progress Dashboard -->
+                <div class="bg-gradient-to-r from-primary-50 to-secondary-50 rounded-2xl p-8 mb-12">
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-primary-200 to-primary-300 rounded-full flex items-center justify-center">
+                                <svg class="w-10 h-10 text-primary-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div class="text-2xl font-bold text-primary mb-1">12</div>
+                            <div class="text-text-secondary">Games Completed</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-secondary-200 to-secondary-300 rounded-full flex items-center justify-center">
+                                <svg class="w-10 h-10 text-secondary-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <div class="text-2xl font-bold text-secondary mb-1">5</div>
+                            <div class="text-text-secondary">Day Streak</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-accent-200 to-accent-300 rounded-full flex items-center justify-center">
+                                <svg class="w-10 h-10 text-accent-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                                </svg>
+                            </div>
+                            <div class="text-2xl font-bold text-accent mb-1">8</div>
+                            <div class="text-text-secondary">Achievements Earned</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Mood Check & Recommendations -->
+                <div class="bg-surface rounded-2xl p-6 mb-12">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div>
+                            <h3 class="text-xl font-semibold text-text-primary mb-2">How are you feeling today?</h3>
+                            <p class="text-text-secondary">Let us recommend games that match your current energy</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="mood-btn w-16 h-16 rounded-full bg-success-200 hover:bg-success-300 transition-all duration-300 flex items-center justify-center text-2xl" data-mood="energetic" title="Energetic">🌟</button>
+                            <button class="mood-btn w-16 h-16 rounded-full bg-primary-200 hover:bg-primary-300 transition-all duration-300 flex items-center justify-center text-2xl" data-mood="calm" title="Calm">😌</button>
+                            <button class="mood-btn w-16 h-16 rounded-full bg-warning-200 hover:bg-warning-300 transition-all duration-300 flex items-center justify-center text-2xl" data-mood="anxious" title="Anxious">😰</button>
+                            <button class="mood-btn w-16 h-16 rounded-full bg-error-200 hover:bg-error-300 transition-all duration-300 flex items-center justify-center text-2xl" data-mood="overwhelmed" title="Overwhelmed">😔</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Filters -->
+        <section class="py-8 px-4 sm:px-6 lg:px-8 bg-surface">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row gap-4 mb-8">
+                    <div class="flex-1">
+                        <div class="relative">
+                            <input type="text" placeholder="Search games..." class="input-field pl-10" />
+                            <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 flex-wrap">
+                        <button class="filter-btn bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-600 transition-all duration-300" data-filter="all">All Games</button>
+                        <button class="filter-btn bg-surface text-text-secondary px-4 py-2 rounded-lg font-medium hover:bg-primary-50 hover:text-primary transition-all duration-300" data-filter="breathing">Breathing</button>
+                        <button class="filter-btn bg-surface text-text-secondary px-4 py-2 rounded-lg font-medium hover:bg-primary-50 hover:text-primary transition-all duration-300" data-filter="focus">Focus</button>
+                        <button class="filter-btn bg-surface text-text-secondary px-4 py-2 rounded-lg font-medium hover:bg-primary-50 hover:text-primary transition-all duration-300" data-filter="sensory">Sensory</button>
+                        <button class="filter-btn bg-surface text-text-secondary px-4 py-2 rounded-lg font-medium hover:bg-primary-50 hover:text-primary transition-all duration-300" data-filter="social">Social</button>
+                    </div>
+                    <button id="sensoryFilterBtn" class="bg-accent text-white px-4 py-2 rounded-lg font-medium hover:bg-accent-600 transition-all duration-300 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"/>
+                        </svg>
+                        Sensory Filters
+                    </button>
+                </div>
+
+                <!-- Sensory Filter Panel -->
+                <div id="sensoryFilterPanel" class="hidden bg-background rounded-xl p-6 mb-8 border border-border">
+                    <h4 class="text-lg font-semibold text-text-primary mb-4">Customize Your Experience</h4>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">Visual Intensity</label>
+                            <select class="input-field">
+                                <option>Any Level</option>
+                                <option>Low (Minimal animations)</option>
+                                <option>Medium (Gentle effects)</option>
+                                <option>High (Rich visuals)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">Audio Requirements</label>
+                            <select class="input-field">
+                                <option>Any Audio</option>
+                                <option>Silent (No sound needed)</option>
+                                <option>Optional (Sound enhances)</option>
+                                <option>Required (Audio essential)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-text-primary mb-2">Motor Skills</label>
+                            <select class="input-field">
+                                <option>Any Level</option>
+                                <option>Minimal (Simple taps)</option>
+                                <option>Moderate (Basic gestures)</option>
+                                <option>Complex (Precise control)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Games -->
+        <section class="py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl font-bold text-text-primary mb-8">Featured Therapeutic Games</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Anxiety Archipelago -->
+                    <div class="card hover:scale-105 transform transition-all duration-300 border-l-4 border-primary-300">
+                        <div class="relative mb-4">
+                            <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?q=80&w=2074&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Peaceful tropical island with calm waters" class="w-full h-48 object-cover rounded-lg" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1032650/pexels-photo-1032650.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            <div class="absolute top-3 right-3 bg-primary text-white px-2 py-1 rounded-full text-xs font-medium">Breathing</div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-text-primary mb-2">Anxiety Archipelago</h3>
+                        <p class="text-text-secondary mb-4">Explore peaceful islands while practicing breathing exercises. Each island teaches a new calming technique.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm text-text-secondary">Difficulty:</span>
+                                <div class="flex gap-1">
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                    <div class="w-2 h-2 bg-border rounded-full"></div>
+                                    <div class="w-2 h-2 bg-border rounded-full"></div>
+                                </div>
+                            </div>
+                            <span class="text-sm text-text-secondary">5-15 min</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-sm text-text-secondary">Progress</span>
+                                <span class="text-sm text-primary font-medium">3/7 islands</span>
+                            </div>
+                            <div class="w-full bg-border rounded-full h-2">
+                                <div class="bg-primary h-2 rounded-full" style="width: 43%"></div>
+                            </div>
+                        </div>
+                        <button class="w-full bg-primary text-white py-3 px-4 rounded-lg font-medium hover:bg-primary-600 transition-all duration-300">
+                            Continue Journey
+                        </button>
+                    </div>
+
+                    <!-- Focus Forest -->
+                    <div class="card hover:scale-105 transform transition-all duration-300 border-l-4 border-secondary-300">
+                        <div class="relative mb-4">
+                            <img src="https://images.pexels.com/photos/1496373/pexels-photo-1496373.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Serene forest with sunlight filtering through trees" class="w-full h-48 object-cover rounded-lg" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;" />
+                            <div class="absolute top-3 right-3 bg-secondary text-white px-2 py-1 rounded-full text-xs font-medium">Focus</div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-text-primary mb-2">Focus Forest</h3>
+                        <p class="text-text-secondary mb-4">Grow your attention span by nurturing a virtual forest. ADHD-friendly with gentle reminders and flexible pacing.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm text-text-secondary">Difficulty:</span>
+                                <div class="flex gap-1">
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                    <div class="w-2 h-2 bg-border rounded-full"></div>
+                                </div>
+                            </div>
+                            <span class="text-sm text-text-secondary">10-30 min</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-sm text-text-secondary">Forest Growth</span>
+                                <span class="text-sm text-secondary font-medium">Level 4</span>
+                            </div>
+                            <div class="w-full bg-border rounded-full h-2">
+                                <div class="bg-secondary h-2 rounded-full" style="width: 67%"></div>
+                            </div>
+                        </div>
+                        <button class="w-full bg-secondary text-white py-3 px-4 rounded-lg font-medium hover:bg-secondary-600 transition-all duration-300">
+                            Tend Your Forest
+                        </button>
+                    </div>
+
+                    <!-- Sensory Sanctuary -->
+                    <div class="card hover:scale-105 transform transition-all duration-300 border-l-4 border-accent-300">
+                        <div class="relative mb-4">
+                            <img src="https://images.pixabay.com/photo/2017/08/30/01/05/milky-way-2695569_1280.jpg" alt="Peaceful meditation space with soft lighting" class="w-full h-48 object-cover rounded-lg" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;" />
+                            <div class="absolute top-3 right-3 bg-accent text-white px-2 py-1 rounded-full text-xs font-medium">Sensory</div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-text-primary mb-2">Sensory Sanctuary</h3>
+                        <p class="text-text-secondary mb-4">Create your perfect calming environment with customizable sounds, colors, and textures for sensory regulation.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm text-text-secondary">Difficulty:</span>
+                                <div class="flex gap-1">
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                    <div class="w-2 h-2 bg-border rounded-full"></div>
+                                    <div class="w-2 h-2 bg-border rounded-full"></div>
+                                </div>
+                            </div>
+                            <span class="text-sm text-text-secondary">As needed</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-sm text-text-secondary">Environments Created</span>
+                                <span class="text-sm text-accent font-medium">5 spaces</span>
+                            </div>
+                            <div class="flex gap-1">
+                                <div class="w-6 h-6 bg-primary-200 rounded border-2 border-primary"></div>
+                                <div class="w-6 h-6 bg-secondary-200 rounded"></div>
+                                <div class="w-6 h-6 bg-accent-200 rounded"></div>
+                                <div class="w-6 h-6 bg-success-200 rounded"></div>
+                                <div class="w-6 h-6 bg-warning-200 rounded"></div>
+                            </div>
+                        </div>
+                        <button class="w-full bg-accent text-white py-3 px-4 rounded-lg font-medium hover:bg-accent-600 transition-all duration-300">
+                            Enter Sanctuary
+                        </button>
+                    </div>
+
+                    <!-- Emotion Explorer -->
+                    <div class="card hover:scale-105 transform transition-all duration-300 border-l-4 border-success-300">
+                        <div class="relative mb-4">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=2069&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Colorful emotional expression artwork" class="w-full h-48 object-cover rounded-lg" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1509534/pexels-photo-1509534.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            <div class="absolute top-3 right-3 bg-success text-white px-2 py-1 rounded-full text-xs font-medium">Social</div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-text-primary mb-2">Emotion Explorer</h3>
+                        <p class="text-text-secondary mb-4">Learn to identify and express emotions through interactive stories and gentle social scenarios.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm text-text-secondary">Difficulty:</span>
+                                <div class="flex gap-1">
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                </div>
+                            </div>
+                            <span class="text-sm text-text-secondary">15-25 min</span>
+                        </div>
+                        <div class="mb-4">
+                            <span class="inline-block bg-success-100 text-success-700 px-2 py-1 rounded-full text-xs font-medium mr-2">New!</span>
+                            <span class="text-sm text-text-secondary">Unlock emotional intelligence</span>
+                        </div>
+                        <button class="w-full bg-success text-white py-3 px-4 rounded-lg font-medium hover:bg-success-600 transition-all duration-300">
+                            Start Exploring
+                        </button>
+                    </div>
+
+                    <!-- Mindful Maze -->
+                    <div class="card hover:scale-105 transform transition-all duration-300 border-l-4 border-warning-300">
+                        <div class="relative mb-4">
+                            <img src="https://images.pexels.com/photos/1738986/pexels-photo-1738986.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Peaceful garden maze with soft pathways" class="w-full h-48 object-cover rounded-lg" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1518709268805-4e9042af2176?q=80&w=2125&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;" />
+                            <div class="absolute top-3 right-3 bg-warning text-white px-2 py-1 rounded-full text-xs font-medium">Mindfulness</div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-text-primary mb-2">Mindful Maze</h3>
+                        <p class="text-text-secondary mb-4">Navigate through calming mazes while practicing mindfulness techniques and present-moment awareness.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm text-text-secondary">Difficulty:</span>
+                                <div class="flex gap-1">
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                    <div class="w-2 h-2 bg-border rounded-full"></div>
+                                </div>
+                            </div>
+                            <span class="text-sm text-text-secondary">8-20 min</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-sm text-text-secondary">Mazes Completed</span>
+                                <span class="text-sm text-warning font-medium">7/12</span>
+                            </div>
+                            <div class="w-full bg-border rounded-full h-2">
+                                <div class="bg-warning h-2 rounded-full" style="width: 58%"></div>
+                            </div>
+                        </div>
+                        <button class="w-full bg-warning text-white py-3 px-4 rounded-lg font-medium hover:bg-warning-600 transition-all duration-300">
+                            Enter Maze
+                        </button>
+                    </div>
+
+                    <!-- Connection Circle -->
+                    <div class="card hover:scale-105 transform transition-all duration-300 border-l-4 border-error-300">
+                        <div class="relative mb-4">
+                            <img src="https://images.pixabay.com/photo/2017/07/31/11/21/people-2557396_1280.jpg" alt="Diverse group of people in supportive circle" class="w-full h-48 object-cover rounded-lg" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=2132&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;" />
+                            <div class="absolute top-3 right-3 bg-error text-white px-2 py-1 rounded-full text-xs font-medium">Community</div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-text-primary mb-2">Connection Circle</h3>
+                        <p class="text-text-secondary mb-4">Practice social skills in a safe, supportive environment with guided conversations and peer support.</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm text-text-secondary">Difficulty:</span>
+                                <div class="flex gap-1">
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                    <div class="w-2 h-2 bg-border rounded-full"></div>
+                                </div>
+                            </div>
+                            <span class="text-sm text-text-secondary">20-40 min</span>
+                        </div>
+                        <div class="mb-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div class="flex -space-x-2">
+                                    <div class="w-6 h-6 bg-primary-300 rounded-full border-2 border-white"></div>
+                                    <div class="w-6 h-6 bg-secondary-300 rounded-full border-2 border-white"></div>
+                                    <div class="w-6 h-6 bg-accent-300 rounded-full border-2 border-white"></div>
+                                </div>
+                                <span class="text-sm text-text-secondary">3 friends online</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-error text-white py-3 px-4 rounded-lg font-medium hover:bg-error-600 transition-all duration-300">
+                            Join Circle
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievement Showcase -->
+        <section class="py-12 px-4 sm:px-6 lg:px-8 bg-surface">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-text-primary mb-4">
+                        Celebrate Your <span class="text-gradient-primary">Small Victories</span>
+                    </h2>
+                    <p class="text-xl text-text-secondary">Every step forward deserves recognition</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Recent Achievement -->
+                    <div class="card text-center border-2 border-success-200 bg-success-50">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-success-200 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-success-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-success-800 mb-2">Island Explorer</h4>
+                        <p class="text-sm text-success-600">Completed your first breathing exercise</p>
+                        <div class="mt-3 text-xs text-success-500">Just earned!</div>
+                    </div>
+
+                    <!-- Streak Achievement -->
+                    <div class="card text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-primary-200 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-primary-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-text-primary mb-2">Consistency Champion</h4>
+                        <p class="text-sm text-text-secondary">5-day playing streak</p>
+                        <div class="mt-3 text-xs text-text-secondary">Keep it up!</div>
+                    </div>
+
+                    <!-- Progress Achievement -->
+                    <div class="card text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-secondary-200 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-secondary-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-text-primary mb-2">Forest Guardian</h4>
+                        <p class="text-sm text-text-secondary">Grew your focus forest to level 4</p>
+                        <div class="mt-3 text-xs text-text-secondary">2 days ago</div>
+                    </div>
+
+                    <!-- Community Achievement -->
+                    <div class="card text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-accent-200 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-accent-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-text-primary mb-2">Supportive Friend</h4>
+                        <p class="text-sm text-text-secondary">Encouraged 3 community members</p>
+                        <div class="mt-3 text-xs text-text-secondary">1 week ago</div>
+                    </div>
+                </div>
+
+                <!-- Progress Visualization -->
+                <div class="mt-12 bg-background rounded-2xl p-8">
+                    <h3 class="text-xl font-semibold text-text-primary mb-6 text-center">Your Growth Garden</h3>
+                    <div class="flex items-end justify-center gap-4 h-32">
+                        <div class="flex flex-col items-center">
+                            <div class="w-8 bg-primary-300 rounded-t mb-2" style="height: 60px;"></div>
+                            <span class="text-xs text-text-secondary">Mon</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-8 bg-secondary-300 rounded-t mb-2" style="height: 80px;"></div>
+                            <span class="text-xs text-text-secondary">Tue</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-8 bg-accent-300 rounded-t mb-2" style="height: 45px;"></div>
+                            <span class="text-xs text-text-secondary">Wed</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-8 bg-success-300 rounded-t mb-2" style="height: 90px;"></div>
+                            <span class="text-xs text-text-secondary">Thu</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-8 bg-primary-300 rounded-t mb-2" style="height: 70px;"></div>
+                            <span class="text-xs text-text-secondary">Fri</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-8 bg-secondary-300 rounded-t mb-2" style="height: 55px;"></div>
+                            <span class="text-xs text-text-secondary">Sat</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="w-8 bg-accent-300 rounded-t mb-2" style="height: 85px;"></div>
+                            <span class="text-xs text-text-secondary">Sun</span>
+                        </div>
+                    </div>
+                    <p class="text-center text-text-secondary mt-4">Minutes of therapeutic play this week</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Sharing -->
+        <section class="py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-text-primary mb-4">Community Celebrations</h2>
+                    <p class="text-xl text-text-secondary">Anonymous victories shared by our amazing community</p>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Community Achievement 1 -->
+                    <div class="card">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-primary-200 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-primary-700 font-bold">A</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="font-medium text-text-primary">Anonymous Explorer</span>
+                                    <span class="text-sm text-text-secondary">2 hours ago</span>
+                                </div>
+                                <p class="text-text-secondary mb-3">Just completed my first week of Focus Forest! My attention span has improved so much. Small steps, big victories! 🌱</p>
+                                <div class="flex items-center gap-4">
+                                    <button class="flex items-center gap-2 text-text-secondary hover:text-primary transition-colors duration-300">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                        </svg>
+                                        <span class="text-sm">12 hearts</span>
+                                    </button>
+                                    <button class="flex items-center gap-2 text-text-secondary hover:text-primary transition-colors duration-300">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                                        </svg>
+                                        <span class="text-sm">3 encouragements</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Community Achievement 2 -->
+                    <div class="card">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-secondary-200 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="text-secondary-700 font-bold">M</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="font-medium text-text-primary">Mindful Traveler</span>
+                                    <span class="text-sm text-text-secondary">5 hours ago</span>
+                                </div>
+                                <p class="text-text-secondary mb-3">The Sensory Sanctuary helped me through a difficult sensory overload today. Grateful for this safe space. 💙</p>
+                                <div class="flex items-center gap-4">
+                                    <button class="flex items-center gap-2 text-text-secondary hover:text-primary transition-colors duration-300">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                        </svg>
+                                        <span class="text-sm">8 hearts</span>
+                                    </button>
+                                    <button class="flex items-center gap-2 text-text-secondary hover:text-primary transition-colors duration-300">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                                        </svg>
+                                        <span class="text-sm">5 encouragements</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-8">
+                    <button class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-600 transition-all duration-300">
+                        Share Your Victory
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 mr-2" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="18" fill="white" opacity="0.1"/>
+                            <path d="M12 20c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="20" cy="16" r="2" fill="#7FB069"/>
+                            <path d="M16 24c1.1-1.3 2.5-2 4-2s2.9 0.7 4 2" stroke="#F4A261" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span class="text-xl font-bold">NeuroCalm</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Your digital sanctuary for mental wellness and neurodiversity support.</p>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-3">Resources</h5>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="interactive_games_hub.html" class="hover:text-white transition-colors duration-300">Therapeutic Games</a></li>
+                        <li><a href="learning_sanctuary.html" class="hover:text-white transition-colors duration-300">Learning Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Crisis Support</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Community</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-3">Support</h5>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="professional_connect.html" class="hover:text-white transition-colors duration-300">Find Therapist</a></li>
+                        <li><a href="family_caregiver_hub.html" class="hover:text-white transition-colors duration-300">Family Resources</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-3">Crisis Resources</h5>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li>National Suicide Prevention Lifeline</li>
+                        <li class="font-mono">988</li>
+                        <li>Crisis Text Line</li>
+                        <li class="font-mono">Text HOME to 741741</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-300">
+                <p>&copy; 2025 NeuroCalm. All rights reserved. | Privacy Policy | Terms of Service</p>
+                <p class="mt-2">Small steps, big victories. You belong here, exactly as you are.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Sensory mode toggle
+        document.getElementById('sensoryModeSelect').addEventListener('change', function() {
+            const mode = this.value;
+            const body = document.body;
+            
+            // Remove existing mode classes
+            body.classList.remove('high-contrast-mode', 'reduced-motion-mode');
+            
+            // Apply new mode
+            if (mode === 'high-contrast') {
+                body.classList.add('high-contrast-mode');
+            } else if (mode === 'reduced-motion') {
+                body.classList.add('reduced-motion-mode');
+            }
+        });
+
+        // Floating shapes animation
+        function animateFloatingShapes() {
+            const shapes = document.querySelectorAll('[id^="floatingShape"]');
+            
+            shapes.forEach((shape, index) => {
+                const randomX = Math.random() * 20 - 10;
+                const randomY = Math.random() * 20 - 10;
+                const duration = 3000 + (index * 500);
+                
+                if (!document.body.classList.contains('reduced-motion-mode')) {
+                    shape.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${randomX}deg)`;
+                    shape.style.transition = `transform ${duration}ms ease-in-out`;
+                }
+            });
+        }
+
+        // Start floating animation
+        setInterval(animateFloatingShapes, 4000);
+
+        // Mood selection handlers
+        document.querySelectorAll('.mood-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const mood = this.dataset.mood;
+                
+                // Remove active state from all buttons
+                document.querySelectorAll('.mood-btn').forEach(btn => {
+                    btn.classList.remove('ring-2', 'ring-primary');
+                });
+                
+                // Add active state to clicked button
+                this.classList.add('ring-2', 'ring-primary');
+                
+                // Show recommendation based on mood
+                showMoodRecommendation(mood);
+            });
+        });
+
+        function showMoodRecommendation(mood) {
+            const recommendations = {
+                energetic: "Try Focus Forest or Emotion Explorer for engaging challenges!",
+                calm: "Perfect time for Mindful Maze or Sensory Sanctuary.",
+                anxious: "Anxiety Archipelago and breathing exercises are waiting for you.",
+                overwhelmed: "Let's start with Sensory Sanctuary to find your calm."
+            };
+            
+            // Create and show recommendation toast
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-6 left-6 z-40 bg-primary text-white px-6 py-3 rounded-lg shadow-organic max-w-sm';
+            toast.textContent = recommendations[mood];
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 4000);
+        }
+
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const filter = this.dataset.filter;
+                
+                // Update button states
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('bg-primary', 'text-white');
+                    btn.classList.add('bg-surface', 'text-text-secondary');
+                });
+                
+                this.classList.remove('bg-surface', 'text-text-secondary');
+                this.classList.add('bg-primary', 'text-white');
+                
+                // Filter games (in a real app, this would filter the game cards)
+                console.log('Filtering games by:', filter);
+            });
+        });
+
+        // Sensory filter panel toggle
+        document.getElementById('sensoryFilterBtn').addEventListener('click', function() {
+            const panel = document.getElementById('sensoryFilterPanel');
+            panel.classList.toggle('hidden');
+        });
+
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        const darkIcon = document.getElementById("darkIcon");
+        const lightIcon = document.getElementById("lightIcon");
+        
+        // Load preference
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark");
+            darkIcon.classList.remove("hidden");
+            lightIcon.classList.add("hidden");
+        }
+        
+        darkModeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+            
+            if (document.body.classList.contains("dark")) {
+                localStorage.setItem("theme", "dark");
+                darkIcon.classList.remove("hidden");
+                lightIcon.classList.add("hidden");
+            } else {
+                localStorage.setItem("theme", "light");
+                darkIcon.classList.add("hidden");
+                lightIcon.classList.remove("hidden");
+            }
+        });
+
+        // Add CSS for sensory modes
+        const style = document.createElement('style');
+        style.textContent = `
+            .high-contrast-mode {
+                filter: contrast(150%) brightness(110%);
+            }
+            
+            .reduced-motion-mode * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .reduced-motion-mode .animate-pulse,
+            .reduced-motion-mode .animate-ping {
+                animation: none !important;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

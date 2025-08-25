@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors */
+  --color-primary: #4A90A4; /* trustworthy-calm */
+  --color-primary-50: #F0F7F9; /* trustworthy-calm-50 */
+  --color-primary-100: #D6EBF1; /* trustworthy-calm-100 */
+  --color-primary-200: #B8DCE6; /* trustworthy-calm-200 */
+  --color-primary-300: #8BC4D3; /* trustworthy-calm-300 */
+  --color-primary-400: #6AACBE; /* trustworthy-calm-400 */
+  --color-primary-500: #4A90A4; /* trustworthy-calm-500 */
+  --color-primary-600: #3D7A8A; /* trustworthy-calm-600 */
+  --color-primary-700: #326470; /* trustworthy-calm-700 */
+  --color-primary-800: #284E56; /* trustworthy-calm-800 */
+  --color-primary-900: #1F3A40; /* trustworthy-calm-900 */
+
+  /* Secondary Colors */
+  --color-secondary: #7FB069; /* growth-hope */
+  --color-secondary-50: #F4F9F1; /* growth-hope-50 */
+  --color-secondary-100: #E5F2DD; /* growth-hope-100 */
+  --color-secondary-200: #D1E8C4; /* growth-hope-200 */
+  --color-secondary-300: #B5DA9E; /* growth-hope-300 */
+  --color-secondary-400: #9AC583; /* growth-hope-400 */
+  --color-secondary-500: #7FB069; /* growth-hope-500 */
+  --color-secondary-600: #6A9456; /* growth-hope-600 */
+  --color-secondary-700: #557845; /* growth-hope-700 */
+  --color-secondary-800: #425C36; /* growth-hope-800 */
+  --color-secondary-900: #324429; /* growth-hope-900 */
+
+  /* Accent Colors */
+  --color-accent: #F4A261; /* warm-encouragement */
+  --color-accent-50: #FEF8F2; /* warm-encouragement-50 */
+  --color-accent-100: #FDEEE0; /* warm-encouragement-100 */
+  --color-accent-200: #FBDCC1; /* warm-encouragement-200 */
+  --color-accent-300: #F8C394; /* warm-encouragement-300 */
+  --color-accent-400: #F6B27D; /* warm-encouragement-400 */
+  --color-accent-500: #F4A261; /* warm-encouragement-500 */
+  --color-accent-600: #E08A47; /* warm-encouragement-600 */
+  --color-accent-700: #C67233; /* warm-encouragement-700 */
+  --color-accent-800: #A85C24; /* warm-encouragement-800 */
+  --color-accent-900: #8A4A1A; /* warm-encouragement-900 */
+
+  /* Background Colors */
+  --color-background: #FEFEFE; /* clean-canvas */
+  --color-surface: #F8F9FA; /* subtle-depth */
+
+  /* Text Colors */
+  --color-text-primary: #2D3748; /* clear-reading */
+  --color-text-secondary: #718096; /* gentle-hierarchy */
+
+  /* Status Colors */
+  --color-success: #68D391; /* earned-celebration */
+  --color-success-50: #F0FFF4; /* earned-celebration-50 */
+  --color-success-100: #C6F6D5; /* earned-celebration-100 */
+  --color-success-200: #9AE6B4; /* earned-celebration-200 */
+  --color-success-300: #68D391; /* earned-celebration-300 */
+  --color-success-400: #48BB78; /* earned-celebration-400 */
+  --color-success-500: #38A169; /* earned-celebration-500 */
+  --color-success-600: #2F855A; /* earned-celebration-600 */
+  --color-success-700: #276749; /* earned-celebration-700 */
+  --color-success-800: #22543D; /* earned-celebration-800 */
+  --color-success-900: #1C4532; /* earned-celebration-900 */
+
+  --color-warning: #F6AD55; /* gentle-attention */
+  --color-warning-50: #FFFAF0; /* gentle-attention-50 */
+  --color-warning-100: #FEEBC8; /* gentle-attention-100 */
+  --color-warning-200: #FBD38D; /* gentle-attention-200 */
+  --color-warning-300: #F6AD55; /* gentle-attention-300 */
+  --color-warning-400: #ED8936; /* gentle-attention-400 */
+  --color-warning-500: #DD6B20; /* gentle-attention-500 */
+  --color-warning-600: #C05621; /* gentle-attention-600 */
+  --color-warning-700: #9C4221; /* gentle-attention-700 */
+  --color-warning-800: #7B341E; /* gentle-attention-800 */
+  --color-warning-900: #652B19; /* gentle-attention-900 */
+
+  --color-error: #FC8181; /* supportive-concern */
+  --color-error-50: #FFF5F5; /* supportive-concern-50 */
+  --color-error-100: #FED7D7; /* supportive-concern-100 */
+  --color-error-200: #FEB2B2; /* supportive-concern-200 */
+  --color-error-300: #FC8181; /* supportive-concern-300 */
+  --color-error-400: #F56565; /* supportive-concern-400 */
+  --color-error-500: #E53E3E; /* supportive-concern-500 */
+  --color-error-600: #C53030; /* supportive-concern-600 */
+  --color-error-700: #9B2C2C; /* supportive-concern-700 */
+  --color-error-800: #822727; /* supportive-concern-800 */
+  --color-error-900: #63171B; /* supportive-concern-900 */
+
+  /* Border Colors */
+  --color-border: #E2E8F0; /* minimal-separation */
+  --color-border-light: #F7FAFC; /* subtle-separation */
+
+  /* Shadow Colors */
+  --shadow-primary: 0 4px 20px rgba(74, 144, 164, 0.08); /* organic-depth */
+  --shadow-soft: 0 2px 10px rgba(74, 144, 164, 0.05); /* gentle-elevation */
+  --shadow-medium: 0 6px 25px rgba(74, 144, 164, 0.12); /* focused-attention */
+}
+
+/* Base styles for therapeutic minimalism */
+@layer base {
+  * {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  body {
+    @apply font-inter text-text-primary bg-background antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  /* Respect reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      @apply transition-none;
+    }
+  }
+
+  /* Focus styles for accessibility */
+  *:focus {
+    @apply outline-none ring-2 ring-primary/20 ring-offset-2;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Component styles */
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-primary-600 focus:bg-primary-600 shadow-soft hover:shadow-primary transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white px-6 py-3 rounded-lg font-semibold hover:bg-secondary-600 focus:bg-secondary-600 shadow-soft hover:shadow-primary transition-all duration-300;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-accent-600 focus:bg-accent-600 shadow-soft hover:shadow-primary transition-all duration-300;
+  }
+
+  .card {
+    @apply bg-surface rounded-xl p-6 shadow-soft hover:shadow-primary transition-all duration-300;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-border rounded-lg bg-background text-text-primary placeholder-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-300;
+  }
+
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+}
+
+/* Utility classes for therapeutic design */
+@layer utilities {
+  .shadow-organic {
+    box-shadow: var(--shadow-primary);
+  }
+
+  .shadow-gentle {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-focused {
+    box-shadow: var(--shadow-medium);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-gentle-fade {
+    animation: gentleFade 0.3s ease-out;
+  }
+
+  @keyframes gentleFade {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

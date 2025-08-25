@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Wellness Dashboard - NeuroCalm</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Track your wellness journey with personalized insights, mood tracking, and gentle progress visualization designed for your unique brain." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fneurocalm8082back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background text-text-primary overflow-x-hidden">
+    <!-- Dark Mode Toggle -->
+    <div id="darkModeToggle" class="fixed top-4 right-40 z-50 bg-surface rounded-xl p-3 shadow-organic cursor-pointer">
+        <svg id="darkIcon" class="w-6 h-6 text-text-primary hidden" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+        </svg>
+        <svg id="lightIcon" class="w-6 h-6 text-text-primary" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 01-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/>
+        </svg>
+    </div>
+
+    <!-- Sensory Mode Toggle -->
+    <div id="sensoryToggle" class="fixed top-4 right-4 z-50 bg-surface rounded-xl p-3 shadow-organic">
+        <div class="flex items-center gap-2">
+            <span class="text-sm font-medium text-text-secondary">Sensory Mode:</span>
+            <select id="sensoryModeSelect" class="bg-transparent text-sm font-medium text-primary focus:outline-none cursor-pointer">
+                <option value="standard">Standard</option>
+                <option value="high-contrast">High Contrast</option>
+                <option value="reduced-motion">Reduced Motion</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="relative z-40 bg-background/95 backdrop-blur-sm border-b border-border-light">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-10 w-10" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="18" fill="#4A90A4" opacity="0.1"/>
+                            <path d="M12 20c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" stroke="#4A90A4" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="20" cy="16" r="2" fill="#7FB069"/>
+                            <path d="M16 24c1.1-1.3 2.5-2 4-2s2.9 0.7 4 2" stroke="#F4A261" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-bold text-primary">NeuroCalm</h1>
+                        <p class="text-xs text-text-secondary">Your Digital Sanctuary</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="sensory_adaptive_homepage.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Home</a>
+                        <a href="interactive_games_hub.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Games</a>
+                        <a href="learning_sanctuary.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Learn</a>
+                        <a href="personal_wellness_dashboard.html" class="text-primary font-medium px-3 py-2 rounded-lg bg-primary-50">Dashboard</a>
+                        <a href="professional_connect.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Connect</a>
+                        <a href="family_caregiver_hub.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Family Hub</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn" class="text-text-secondary hover:text-primary p-2 rounded-lg hover:bg-primary-50 transition-all duration-300">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="md:hidden hidden bg-surface border-t border-border">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="sensory_adaptive_homepage.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Home</a>
+                <a href="interactive_games_hub.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Games</a>
+                <a href="learning_sanctuary.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Learn</a>
+                <a href="personal_wellness_dashboard.html" class="block text-primary font-medium px-3 py-2 rounded-lg bg-primary-50">Dashboard</a>
+                <a href="professional_connect.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Connect</a>
+                <a href="family_caregiver_hub.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Family Hub</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Floating Geometric Background -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div id="floatingShape1" class="absolute top-20 left-10 w-32 h-32 bg-primary-100 rounded-full opacity-30 animate-pulse"></div>
+        <div id="floatingShape2" class="absolute top-40 right-20 w-24 h-24 bg-secondary-100 rounded-lg opacity-25 transform rotate-45"></div>
+        <div id="floatingShape3" class="absolute bottom-32 left-1/4 w-20 h-20 bg-accent-100 rounded-full opacity-20"></div>
+        <div id="floatingShape4" class="absolute bottom-20 right-1/3 w-28 h-28 bg-primary-50 rounded-lg opacity-30 transform -rotate-12"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-16">
+        <!-- Dashboard Header -->
+        <section class="py-8 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-primary-50 to-secondary-50">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <h1 class="text-3xl md:text-4xl font-bold text-text-primary mb-2">
+                            Welcome back, <span class="text-gradient-primary">Alex</span>
+                        </h1>
+                        <p class="text-lg text-text-secondary">You showed up for yourself today—that's what matters most.</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary">7</div>
+                            <div class="text-sm text-text-secondary">Day Streak</div>
+                        </div>
+                        <div class="w-px h-12 bg-border"></div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-secondary">12</div>
+                            <div class="text-sm text-text-secondary">Activities</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Mood Check-in -->
+        <section class="py-6 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="card mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold text-text-primary">How are you feeling right now?</h2>
+                        <button id="expandMoodBtn" class="text-primary hover:text-primary-600 transition-colors duration-300">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <!-- Emoji Mood Selection -->
+                    <div class="flex gap-4 justify-center mb-4">
+                        <button class="mood-btn w-16 h-16 rounded-full bg-success-100 hover:bg-success-200 flex items-center justify-center text-2xl transition-all duration-300" data-mood="amazing" title="Amazing">
+                            🌟
+                        </button>
+                        <button class="mood-btn w-16 h-16 rounded-full bg-secondary-100 hover:bg-secondary-200 flex items-center justify-center text-2xl transition-all duration-300" data-mood="good" title="Good">
+                            😊
+                        </button>
+                        <button class="mood-btn w-16 h-16 rounded-full bg-warning-100 hover:bg-warning-200 flex items-center justify-center text-2xl transition-all duration-300" data-mood="okay" title="Okay">
+                            😐
+                        </button>
+                        <button class="mood-btn w-16 h-16 rounded-full bg-accent-100 hover:bg-accent-200 flex items-center justify-center text-2xl transition-all duration-300" data-mood="struggling" title="Struggling">
+                            😔
+                        </button>
+                        <button class="mood-btn w-16 h-16 rounded-full bg-error-100 hover:bg-error-200 flex items-center justify-center text-2xl transition-all duration-300" data-mood="crisis" title="Need Support">
+                            😰
+                        </button>
+                    </div>
+
+                    <!-- Expanded Mood Details -->
+                    <div id="moodDetails" class="hidden">
+                        <div class="border-t border-border pt-4">
+                            <label class="block text-sm font-medium text-text-primary mb-2">Want to share more? (Optional)</label>
+                            <textarea id="moodJournal" class="input-field h-24 resize-none" placeholder="What's on your mind today? Remember, this stays private and is stored only on your device."></textarea>
+                            <div class="flex justify-between items-center mt-4">
+                                <div class="text-xs text-text-secondary">
+                                    <svg class="w-4 h-4 inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                    </svg>
+                                    Stored locally on your device
+                                </div>
+                                <button id="saveMoodBtn" class="btn-primary text-sm px-4 py-2">Save Check-in</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Widgets Grid -->
+        <section class="py-6 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <!-- Left Column - Progress Visualization -->
+                    <div class="lg:col-span-2 space-y-8">
+                        <!-- Personal Growth Garden -->
+                        <div class="card">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-xl font-semibold text-text-primary">Your Growth Garden</h3>
+                                <select class="text-sm border border-border rounded-lg px-3 py-1 bg-background">
+                                    <option>Last 7 days</option>
+                                    <option>Last 30 days</option>
+                                    <option>Last 3 months</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Garden Visualization -->
+                            <div class="relative bg-gradient-to-b from-secondary-50 to-primary-50 rounded-xl p-6 h-64 overflow-hidden">
+                                <!-- Sky -->
+                                <div class="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-primary-100 to-transparent"></div>
+                                
+                                <!-- Plants representing different activities -->
+                                <div class="absolute bottom-0 left-0 right-0 flex items-end justify-around h-full">
+                                    <!-- Mood Tracking Plant -->
+                                    <div class="flex flex-col items-center">
+                                        <div class="text-4xl mb-2 animate-gentle-fade">🌱</div>
+                                        <div class="text-xs text-text-secondary text-center">
+                                            <div class="font-medium">Mood Tracking</div>
+                                            <div class="text-success">7 days</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Games Plant -->
+                                    <div class="flex flex-col items-center">
+                                        <div class="text-5xl mb-2 animate-gentle-fade">🌿</div>
+                                        <div class="text-xs text-text-secondary text-center">
+                                            <div class="font-medium">Therapeutic Games</div>
+                                            <div class="text-secondary">12 sessions</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Learning Tree -->
+                                    <div class="flex flex-col items-center">
+                                        <div class="text-6xl mb-2 animate-gentle-fade">🌳</div>
+                                        <div class="text-xs text-text-secondary text-center">
+                                            <div class="font-medium">Learning</div>
+                                            <div class="text-accent">5 modules</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Community Flower -->
+                                    <div class="flex flex-col items-center">
+                                        <div class="text-4xl mb-2 animate-gentle-fade">🌸</div>
+                                        <div class="text-xs text-text-secondary text-center">
+                                            <div class="font-medium">Community</div>
+                                            <div class="text-primary">3 connections</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Sun -->
+                                <div class="absolute top-4 right-4 text-3xl animate-pulse">☀️</div>
+                            </div>
+                            
+                            <div class="mt-4 text-sm text-text-secondary text-center">
+                                Your garden is flourishing! Each activity helps your wellness grow stronger.
+                            </div>
+                        </div>
+
+                        <!-- Skill Development River -->
+                        <div class="card">
+                            <h3 class="text-xl font-semibold text-text-primary mb-6">Skill Development Flow</h3>
+                            
+                            <!-- River Visualization -->
+                            <div class="relative bg-gradient-to-r from-primary-50 via-secondary-50 to-accent-50 rounded-xl p-6 h-48">
+                                <!-- River Path -->
+                                <svg class="w-full h-full" viewBox="0 0 400 150" fill="none">
+                                    <path d="M0 75 Q100 50 200 75 T400 75" stroke="#4A90A4" stroke-width="8" fill="none" opacity="0.3"/>
+                                    <path d="M0 75 Q100 50 200 75 T320 75" stroke="#4A90A4" stroke-width="6" fill="none" opacity="0.6"/>
+                                </svg>
+                                
+                                <!-- Skill Stones -->
+                                <div class="absolute inset-0 flex items-center justify-around">
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-12 h-12 bg-primary-200 rounded-full flex items-center justify-center text-xl">🧘</div>
+                                        <div class="text-xs text-text-secondary mt-1">Mindfulness</div>
+                                        <div class="text-xs text-success font-medium">Level 3</div>
+                                    </div>
+                                    
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-12 h-12 bg-secondary-200 rounded-full flex items-center justify-center text-xl">🎯</div>
+                                        <div class="text-xs text-text-secondary mt-1">Focus</div>
+                                        <div class="text-xs text-secondary font-medium">Level 2</div>
+                                    </div>
+                                    
+                                    <div class="flex flex-col items-center">
+                                        <div class="w-12 h-12 bg-accent-200 rounded-full flex items-center justify-center text-xl">💬</div>
+                                        <div class="text-xs text-text-secondary mt-1">Communication</div>
+                                        <div class="text-xs text-accent font-medium">Level 1</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 text-sm text-text-secondary">
+                                Your skills are flowing and growing naturally. Keep following your river!
+                            </div>
+                        </div>
+
+                        <!-- Weekly Pattern Calendar -->
+                        <div class="card">
+                            <h3 class="text-xl font-semibold text-text-primary mb-6">Weekly Patterns</h3>
+                            
+                            <div class="grid grid-cols-7 gap-2 mb-4">
+                                <div class="text-center text-sm font-medium text-text-secondary py-2">Sun</div>
+                                <div class="text-center text-sm font-medium text-text-secondary py-2">Mon</div>
+                                <div class="text-center text-sm font-medium text-text-secondary py-2">Tue</div>
+                                <div class="text-center text-sm font-medium text-text-secondary py-2">Wed</div>
+                                <div class="text-center text-sm font-medium text-text-secondary py-2">Thu</div>
+                                <div class="text-center text-sm font-medium text-text-secondary py-2">Fri</div>
+                                <div class="text-center text-sm font-medium text-text-secondary py-2">Sat</div>
+                            </div>
+                            
+                            <div class="grid grid-cols-7 gap-2">
+                                <!-- Week 1 -->
+                                <div class="aspect-square bg-success-100 rounded-lg flex items-center justify-center text-sm">😊</div>
+                                <div class="aspect-square bg-secondary-100 rounded-lg flex items-center justify-center text-sm">😐</div>
+                                <div class="aspect-square bg-primary-100 rounded-lg flex items-center justify-center text-sm">😊</div>
+                                <div class="aspect-square bg-accent-100 rounded-lg flex items-center justify-center text-sm">😔</div>
+                                <div class="aspect-square bg-success-100 rounded-lg flex items-center justify-center text-sm">😊</div>
+                                <div class="aspect-square bg-warning-100 rounded-lg flex items-center justify-center text-sm">😐</div>
+                                <div class="aspect-square bg-success-100 rounded-lg flex items-center justify-center text-sm">🌟</div>
+                            </div>
+                            
+                            <div class="mt-4 text-sm text-text-secondary">
+                                <strong>Pattern insight:</strong> You tend to feel better on weekends and Fridays. Consider what makes those days special!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column - Recommendations & Quick Actions -->
+                    <div class="space-y-8">
+                        <!-- Today's Gentle Recommendations -->
+                        <div class="card">
+                            <h3 class="text-xl font-semibold text-text-primary mb-4">Gentle Suggestions</h3>
+                            <p class="text-sm text-text-secondary mb-6">Based on your patterns, here are some nurturing activities:</p>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-3 p-3 bg-primary-50 rounded-lg">
+                                    <div class="w-8 h-8 bg-primary-200 rounded-full flex items-center justify-center text-sm">🎮</div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-text-primary text-sm">Breathing Bubbles Game</div>
+                                        <div class="text-xs text-text-secondary">You enjoyed this last Tuesday</div>
+                                        <a href="interactive_games_hub.html" class="text-xs text-primary hover:text-primary-600 transition-colors duration-300">Play now →</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start gap-3 p-3 bg-secondary-50 rounded-lg">
+                                    <div class="w-8 h-8 bg-secondary-200 rounded-full flex items-center justify-center text-sm">📚</div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-text-primary text-sm">Understanding Anxiety</div>
+                                        <div class="text-xs text-text-secondary">5-minute read</div>
+                                        <a href="learning_sanctuary.html" class="text-xs text-secondary hover:text-secondary-600 transition-colors duration-300">Learn more →</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start gap-3 p-3 bg-accent-50 rounded-lg">
+                                    <div class="w-8 h-8 bg-accent-200 rounded-full flex items-center justify-center text-sm">🌱</div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-text-primary text-sm">Community Check-in</div>
+                                        <div class="text-xs text-text-secondary">Share your garden progress</div>
+                                        <a href="javascript:void(0)" class="text-xs text-accent hover:text-accent-600 transition-colors duration-300">Visit community →</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Achievements -->
+                        <div class="card">
+                            <h3 class="text-xl font-semibold text-text-primary mb-4">Recent Celebrations</h3>
+                            
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3 p-3 bg-success-50 rounded-lg">
+                                    <div class="text-2xl">🎉</div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-text-primary text-sm">7-Day Streak!</div>
+                                        <div class="text-xs text-text-secondary">You've checked in every day this week</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center gap-3 p-3 bg-secondary-50 rounded-lg">
+                                    <div class="text-2xl">🌟</div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-text-primary text-sm">Mindfulness Master</div>
+                                        <div class="text-xs text-text-secondary">Completed 10 breathing exercises</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center gap-3 p-3 bg-primary-50 rounded-lg">
+                                    <div class="text-2xl">💙</div>
+                                    <div class="flex-1">
+                                        <div class="font-medium text-text-primary text-sm">Community Helper</div>
+                                        <div class="text-xs text-text-secondary">Supported 3 community members</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="card">
+                            <h3 class="text-xl font-semibold text-text-primary mb-4">Quick Actions</h3>
+                            
+                            <div class="space-y-3">
+                                <button class="w-full flex items-center gap-3 p-3 bg-primary-50 hover:bg-primary-100 rounded-lg transition-all duration-300">
+                                    <div class="w-8 h-8 bg-primary-200 rounded-full flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-sm font-medium text-text-primary">Quick Breathing Exercise</span>
+                                </button>
+                                
+                                <button class="w-full flex items-center gap-3 p-3 bg-secondary-50 hover:bg-secondary-100 rounded-lg transition-all duration-300">
+                                    <div class="w-8 h-8 bg-secondary-200 rounded-full flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-sm font-medium text-text-primary">Export My Data</span>
+                                </button>
+                                
+                                <button class="w-full flex items-center gap-3 p-3 bg-accent-50 hover:bg-accent-100 rounded-lg transition-all duration-300">
+                                    <div class="w-8 h-8 bg-accent-200 rounded-full flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-sm font-medium text-text-primary">Customize Dashboard</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Crisis Support Quick Access -->
+                        <div class="card border-l-4 border-error-300">
+                            <h3 class="text-lg font-semibold text-text-primary mb-2">Need Support?</h3>
+                            <p class="text-sm text-text-secondary mb-4">If you're having a difficult moment, help is always available.</p>
+                            
+                            <div class="space-y-2">
+                                <button class="w-full bg-error-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-error-600 transition-all duration-300 text-sm">
+                                    Crisis Support - Call 988
+                                </button>
+                                <button class="w-full bg-error-100 text-error-700 py-2 px-4 rounded-lg font-medium hover:bg-error-200 transition-all duration-300 text-sm">
+                                    Text HOME to 741741
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white py-12 mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 mr-2" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="18" fill="white" opacity="0.1"/>
+                            <path d="M12 20c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="20" cy="16" r="2" fill="#7FB069"/>
+                            <path d="M16 24c1.1-1.3 2.5-2 4-2s2.9 0.7 4 2" stroke="#F4A261" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span class="text-xl font-bold">NeuroCalm</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Your digital sanctuary for mental wellness and neurodiversity support.</p>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-3">Resources</h5>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="interactive_games_hub.html" class="hover:text-white transition-colors duration-300">Therapeutic Games</a></li>
+                        <li><a href="learning_sanctuary.html" class="hover:text-white transition-colors duration-300">Learning Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Crisis Support</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Community</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-3">Support</h5>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="professional_connect.html" class="hover:text-white transition-colors duration-300">Find Therapist</a></li>
+                        <li><a href="family_caregiver_hub.html" class="hover:text-white transition-colors duration-300">Family Resources</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-3">Crisis Resources</h5>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li>National Suicide Prevention Lifeline</li>
+                        <li class="font-mono">988</li>
+                        <li>Crisis Text Line</li>
+                        <li class="font-mono">Text HOME to 741741</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-300">
+                <p>&copy; 2025 NeuroCalm. All rights reserved. | Privacy Policy | Terms of Service</p>
+                <p class="mt-2">Healing happens in community. You belong here, exactly as you are.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Sensory mode toggle
+        document.getElementById('sensoryModeSelect').addEventListener('change', function() {
+            const mode = this.value;
+            const body = document.body;
+            
+            // Remove existing mode classes
+            body.classList.remove('high-contrast-mode', 'reduced-motion-mode');
+            
+            // Apply new mode
+            if (mode === 'high-contrast') {
+                body.classList.add('high-contrast-mode');
+            } else if (mode === 'reduced-motion') {
+                body.classList.add('reduced-motion-mode');
+            }
+        });
+
+        // Floating shapes animation (respects reduced motion)
+        function animateFloatingShapes() {
+            const shapes = document.querySelectorAll('[id^="floatingShape"]');
+            
+            shapes.forEach((shape, index) => {
+                const randomX = Math.random() * 20 - 10;
+                const randomY = Math.random() * 20 - 10;
+                const duration = 3000 + (index * 500);
+                
+                if (!document.body.classList.contains('reduced-motion-mode')) {
+                    shape.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${randomX}deg)`;
+                    shape.style.transition = `transform ${duration}ms ease-in-out`;
+                }
+            });
+        }
+
+        // Start floating animation
+        setInterval(animateFloatingShapes, 4000);
+
+        // Mood check-in functionality
+        document.getElementById('expandMoodBtn').addEventListener('click', function() {
+            const moodDetails = document.getElementById('moodDetails');
+            moodDetails.classList.toggle('hidden');
+            
+            // Rotate arrow
+            this.style.transform = moodDetails.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+
+        // Mood button selection
+        document.querySelectorAll('.mood-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active state from all buttons
+                document.querySelectorAll('.mood-btn').forEach(btn => {
+                    btn.classList.remove('ring-2', 'ring-primary', 'ring-offset-2');
+                });
+                
+                // Add active state to clicked button
+                this.classList.add('ring-2', 'ring-primary', 'ring-offset-2');
+                
+                // Show expanded details
+                document.getElementById('moodDetails').classList.remove('hidden');
+                document.getElementById('expandMoodBtn').style.transform = 'rotate(180deg)';
+                
+                // Store mood selection
+                const mood = this.dataset.mood;
+                localStorage.setItem('currentMood', mood);
+                localStorage.setItem('moodTimestamp', new Date().toISOString());
+                
+                // Show crisis support if needed
+                if (mood === 'crisis') {
+                    showCrisisSupport();
+                }
+            });
+        });
+
+        // Save mood check-in
+        document.getElementById('saveMoodBtn').addEventListener('click', function() {
+            const mood = localStorage.getItem('currentMood');
+            const journal = document.getElementById('moodJournal').value;
+            const timestamp = new Date().toISOString();
+            
+            // Save to local storage
+            const moodEntry = {
+                mood: mood,
+                journal: journal,
+                timestamp: timestamp,
+                date: new Date().toDateString()
+            };
+            
+            // Get existing entries
+            let moodHistory = JSON.parse(localStorage.getItem('moodHistory') || '[]');
+            moodHistory.push(moodEntry);
+            
+            // Keep only last 30 entries
+            if (moodHistory.length > 30) {
+                moodHistory = moodHistory.slice(-30);
+            }
+            
+            localStorage.setItem('moodHistory', JSON.stringify(moodHistory));
+            
+            // Show success message
+            showSuccessMessage('Mood check-in saved! Thank you for taking care of yourself. 💚');
+            
+            // Reset form
+            document.getElementById('moodJournal').value = '';
+            document.getElementById('moodDetails').classList.add('hidden');
+            document.getElementById('expandMoodBtn').style.transform = 'rotate(0deg)';
+            
+            // Remove active states
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-primary', 'ring-offset-2');
+            });
+        });
+
+        // Crisis support function
+        function showCrisisSupport() {
+            const crisisModal = document.createElement('div');
+            crisisModal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50';
+            crisisModal.innerHTML = `
+                <div class="bg-white rounded-xl p-6 max-w-md mx-4 shadow-focused">
+                    <div class="text-center mb-4">
+                        <div class="text-4xl mb-2">🤗</div>
+                        <h3 class="text-xl font-semibold text-text-primary">You're not alone</h3>
+                        <p class="text-text-secondary mt-2">It takes courage to reach out. Help is available right now.</p>
+                    </div>
+                    
+                    <div class="space-y-3 mb-6">
+                        <a href="tel:988" class="block w-full bg-error-500 text-white py-3 px-4 rounded-lg font-medium text-center hover:bg-error-600 transition-all duration-300">
+                            Call 988 - Crisis Lifeline
+                        </a>
+                        <a href="sms:741741&body=HOME" class="block w-full bg-error-100 text-error-700 py-3 px-4 rounded-lg font-medium text-center hover:bg-error-200 transition-all duration-300">
+                            Text HOME to 741741
+                        </a>
+                    </div>
+                    
+                    <button onclick="this.parentElement.parentElement.remove()" class="w-full text-text-secondary hover:text-text-primary transition-colors duration-300">
+                        I'm okay for now
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(crisisModal);
+        }
+
+        // Success message function
+        function showSuccessMessage(message) {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'fixed top-20 right-4 z-50 bg-success-100 text-success-800 px-6 py-3 rounded-lg shadow-organic animate-gentle-fade';
+            successDiv.textContent = message;
+            document.body.appendChild(successDiv);
+            
+            setTimeout(() => {
+                successDiv.remove();
+            }, 4000);
+        }
+
+        // Load saved mood state on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedMood = localStorage.getItem('currentMood');
+            const moodTimestamp = localStorage.getItem('moodTimestamp');
+            
+            // Check if mood was saved today
+            if (savedMood && moodTimestamp) {
+                const today = new Date().toDateString();
+                const savedDate = new Date(moodTimestamp).toDateString();
+                
+                if (today === savedDate) {
+                    // Highlight the saved mood
+                    const moodBtn = document.querySelector(`[data-mood="${savedMood}"]`);
+                    if (moodBtn) {
+                        moodBtn.classList.add('ring-2', 'ring-primary', 'ring-offset-2');
+                    }
+                }
+            }
+        });
+
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        const darkIcon = document.getElementById("darkIcon");
+        const lightIcon = document.getElementById("lightIcon");
+        
+        // Load preference
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark");
+            darkIcon.classList.remove("hidden");
+            lightIcon.classList.add("hidden");
+        }
+        
+        darkModeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+            
+            if (document.body.classList.contains("dark")) {
+                localStorage.setItem("theme", "dark");
+                darkIcon.classList.remove("hidden");
+                lightIcon.classList.add("hidden");
+            } else {
+                localStorage.setItem("theme", "light");
+                darkIcon.classList.add("hidden");
+                lightIcon.classList.remove("hidden");
+            }
+        });
+
+        // Add CSS for sensory modes
+        const style = document.createElement('style');
+        style.textContent = `
+            .high-contrast-mode {
+                filter: contrast(150%) brightness(110%);
+            }
+            
+            .reduced-motion-mode * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .reduced-motion-mode .animate-pulse,
+            .reduced-motion-mode .animate-ping {
+                animation: none !important;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

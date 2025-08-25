@@ -1,0 +1,6 @@
+@import url('login.css');
+
+/* Extra tweaks for signup */
+.form-container {
+  width: 320px;
+}

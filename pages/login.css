@@ -1,0 +1,121 @@
+/* Auth Pages (Login & Signup) Styles */
+:root {
+  --auth-bg: linear-gradient(135deg, #00d4ff, #7c3aed);
+  --auth-box-bg: #ffffffcc; /* semi-transparent white */
+  --auth-text: #333;
+  --auth-accent: #7c3aed;
+  --auth-accent-hover: #5b21b6;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--auth-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Floating Cubes */
+.cube {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  animation: floatCube 12s infinite ease-in-out;
+}
+
+.cube:nth-child(1) { top: 10%; left: 15%; animation-delay: 0s; }
+.cube:nth-child(2) { top: 60%; left: 10%; animation-delay: 2s; }
+.cube:nth-child(3) { top: 30%; right: 15%; animation-delay: 4s; }
+.cube:nth-child(4) { bottom: 10%; right: 20%; animation-delay: 6s; }
+
+@keyframes floatCube {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-40px) rotate(10deg); }
+}
+
+/* Auth Container */
+.auth-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  z-index: 10;
+}
+
+.auth-box {
+  background: var(--auth-box-bg);
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.auth-box h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: var(--auth-accent);
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  background: #f1f1f1;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.input-group i {
+  color: #666;
+  margin-right: 10px;
+}
+
+.input-group input {
+  border: none;
+  outline: none;
+  flex: 1;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--auth-text);
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--auth-accent);
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.auth-btn:hover {
+  background: var(--auth-accent-hover);
+}
+
+.switch-link {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.switch-link a {
+  color: var(--auth-accent);
+  text-decoration: none;
+  font-weight: 600;
+}

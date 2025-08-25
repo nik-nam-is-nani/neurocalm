@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Family & Caregiver Hub - NeuroCalm</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Resources and support for families, partners, and friends supporting neurodiverse individuals. Find guidance, community, and tools for better understanding." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fneurocalm8082back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background text-text-primary overflow-x-hidden">
+    <!-- Dark Mode Toggle -->
+    <div id="darkModeToggle" class="fixed top-4 right-40 z-50 bg-surface rounded-xl p-3 shadow-organic cursor-pointer">
+        <svg id="darkIcon" class="w-6 h-6 text-text-primary hidden" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+        </svg>
+        <svg id="lightIcon" class="w-6 h-6 text-text-primary" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 01-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/>
+        </svg>
+    </div>
+
+    <!-- Sensory Mode Toggle -->
+    <div id="sensoryToggle" class="fixed top-4 right-4 z-50 bg-surface rounded-xl p-3 shadow-organic">
+        <div class="flex items-center gap-2">
+            <span class="text-sm font-medium text-text-secondary">Sensory Mode:</span>
+            <select id="sensoryModeSelect" class="bg-transparent text-sm font-medium text-primary focus:outline-none cursor-pointer">
+                <option value="standard">Standard</option>
+                <option value="high-contrast">High Contrast</option>
+                <option value="reduced-motion">Reduced Motion</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="relative z-40 bg-background/95 backdrop-blur-sm border-b border-border-light">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-10 w-10" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="18" fill="#4A90A4" opacity="0.1"/>
+                            <path d="M12 20c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" stroke="#4A90A4" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="20" cy="16" r="2" fill="#7FB069"/>
+                            <path d="M16 24c1.1-1.3 2.5-2 4-2s2.9 0.7 4 2" stroke="#F4A261" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-bold text-primary">NeuroCalm</h1>
+                        <p class="text-xs text-text-secondary">Your Digital Sanctuary</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="sensory_adaptive_homepage.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Home</a>
+                        <a href="interactive_games_hub.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Games</a>
+                        <a href="learning_sanctuary.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Learn</a>
+                        <a href="personal_wellness_dashboard.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Dashboard</a>
+                        <a href="professional_connect.html" class="text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Connect</a>
+                        <a href="family_caregiver_hub.html" class="text-primary font-medium px-3 py-2 rounded-lg bg-primary-50">Family Hub</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobileMenuBtn" class="text-text-secondary hover:text-primary p-2 rounded-lg hover:bg-primary-50 transition-all duration-300">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="md:hidden hidden bg-surface border-t border-border">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="sensory_adaptive_homepage.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Home</a>
+                <a href="interactive_games_hub.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Games</a>
+                <a href="learning_sanctuary.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Learn</a>
+                <a href="personal_wellness_dashboard.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Dashboard</a>
+                <a href="professional_connect.html" class="block text-text-secondary hover:text-primary px-3 py-2 rounded-lg hover:bg-primary-50 transition-all duration-300">Connect</a>
+                <a href="family_caregiver_hub.html" class="block text-primary font-medium px-3 py-2 rounded-lg bg-primary-50">Family Hub</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Floating Geometric Background -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div id="floatingShape1" class="absolute top-20 left-10 w-32 h-32 bg-primary-100 rounded-full opacity-30 animate-pulse"></div>
+        <div id="floatingShape2" class="absolute top-40 right-20 w-24 h-24 bg-secondary-100 rounded-lg opacity-25 transform rotate-45"></div>
+        <div id="floatingShape3" class="absolute bottom-32 left-1/4 w-20 h-20 bg-accent-100 rounded-full opacity-20"></div>
+        <div id="floatingShape4" class="absolute bottom-20 right-1/3 w-28 h-28 bg-primary-50 rounded-lg opacity-30 transform -rotate-12"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section class="py-20 px-4 sm:px-6 lg:px-8 pt-24">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="mb-8">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-accent-200 to-secondary-200 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-10 h-10 text-accent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h1 class="text-4xl md:text-6xl font-bold text-text-primary mb-6 leading-tight">
+                    <span class="text-gradient-primary">Supporting with Love,</span><br />
+                    <span class="text-text-primary">Understanding with</span><br />
+                    <span class="text-secondary">Wisdom</span>
+                </h1>
+
+                <p class="text-xl text-text-secondary mb-12 max-w-3xl mx-auto leading-relaxed">
+                    You're not just a caregiver—you're a champion, advocate, and source of strength. 
+                    Find the resources, community, and support you need to care for your loved one while caring for yourself.
+                </p>
+
+                <!-- Quick Help Banner -->
+                <div class="bg-gradient-to-r from-error-50 to-warning-50 rounded-2xl p-6 mb-16 border-l-4 border-error-300">
+                    <div class="flex items-center justify-center gap-4">
+                        <div class="w-12 h-12 bg-error-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-error-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                            </svg>
+                        </div>
+                        <div class="text-left">
+                            <h3 class="text-lg font-semibold text-text-primary">Crisis Support Available 24/7</h3>
+                            <p class="text-text-secondary">Need immediate help? Access crisis de-escalation techniques and professional consultation.</p>
+                        </div>
+                        <button class="bg-error-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-error-600 transition-all duration-300">
+                            Get Help Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Hub Navigation -->
+        <section class="py-16 px-4 sm:px-6 lg:px-8 bg-surface">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                        Your <span class="text-gradient-primary">Support Ecosystem</span>
+                    </h2>
+                    <p class="text-xl text-text-secondary max-w-3xl mx-auto">
+                        Everything you need to support your loved one while maintaining your own wellbeing
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Understanding Neurodiversity -->
+                    <div class="card hover:scale-105 transform transition-all duration-300 border-l-4 border-primary-300">
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 bg-primary-100 rounded-full flex items-center justify-center">
+                                <svg class="w-8 h-8 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-text-primary mb-2">Understanding Neurodiversity</h3>
+                            <p class="text-text-secondary mb-4">Learn about different brain types and how they experience the world</p>
+                            <button class="w-full bg-primary-500 text-white py-3 px-4 rounded-lg font-medium hover:bg-primary-600 transition-all duration-300">
+                                Start Learning
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Communication Strategies -->
+                    <div class="card hover:scale-105 transform transition-all duration-300 border-l-4 border-secondary-300">
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 bg-secondary-100 rounded-full flex items-center justify-center">
+                                <svg class="w-8 h-8 text-secondary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-text-primary mb-2">Communication Strategies</h3>
+                            <p class="text-text-secondary mb-4">Effective ways to connect and communicate with different brain types</p>
+                            <button class="w-full bg-secondary-500 text-white py-3 px-4 rounded-lg font-medium hover:bg-secondary-600 transition-all duration-300">
+                                Explore Strategies
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Advocacy Tools -->
+                    <div class="card hover:scale-105 transform transition-all duration-300 border-l-4 border-accent-300">
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 bg-accent-100 rounded-full flex items-center justify-center">
+                                <svg class="w-8 h-8 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-text-primary mb-2">Advocacy Tools</h3>
+                            <p class="text-text-secondary mb-4">Templates and guidance for school and workplace accommodations</p>
+                            <button class="w-full bg-accent-500 text-white py-3 px-4 rounded-lg font-medium hover:bg-accent-600 transition-all duration-300">
+                                Get Tools
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Caregiver Community -->
+                    <div class="card hover:scale-105 transform transition-all duration-300 border-l-4 border-primary-300">
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 bg-primary-100 rounded-full flex items-center justify-center">
+                                <svg class="w-8 h-8 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-text-primary mb-2">Caregiver Community</h3>
+                            <p class="text-text-secondary mb-4">Connect with other caregivers who understand your journey</p>
+                            <button class="w-full bg-primary-500 text-white py-3 px-4 rounded-lg font-medium hover:bg-primary-600 transition-all duration-300">
+                                Join Community
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Self-Care Resources -->
+                    <div class="card hover:scale-105 transform transition-all duration-300 border-l-4 border-secondary-300">
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 bg-secondary-100 rounded-full flex items-center justify-center">
+                                <svg class="w-8 h-8 text-secondary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-text-primary mb-2">Self-Care Resources</h3>
+                            <p class="text-text-secondary mb-4">Prevent burnout and maintain your own wellbeing</p>
+                            <button class="w-full bg-secondary-500 text-white py-3 px-4 rounded-lg font-medium hover:bg-secondary-600 transition-all duration-300">
+                                Care for Yourself
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Professional Resources -->
+                    <div class="card hover:scale-105 transform transition-all duration-300 border-l-4 border-accent-300">
+                        <div class="text-center">
+                            <div class="w-16 h-16 mx-auto mb-4 bg-accent-100 rounded-full flex items-center justify-center">
+                                <svg class="w-8 h-8 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-semibold text-text-primary mb-2">Professional Resources</h3>
+                            <p class="text-text-secondary mb-4">Family therapy options and specialized support groups</p>
+                            <a href="professional_connect.html" class="block w-full bg-accent-500 text-white py-3 px-4 rounded-lg font-medium hover:bg-accent-600 transition-all duration-300">
+                                Find Professionals
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Resources -->
+        <section class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                        <span class="text-gradient-primary">Essential Resources</span> for Caregivers
+                    </h2>
+                    <p class="text-xl text-text-secondary max-w-3xl mx-auto">
+                        Practical tools and guides to help you navigate your caregiving journey with confidence
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-16">
+                    <!-- Sensory-Friendly Home Guide -->
+                    <div class="card">
+                        <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Sensory-friendly home environment" class="w-full h-48 object-cover rounded-lg mb-4" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=2158&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;" />
+                        <h3 class="text-xl font-semibold text-text-primary mb-2">Creating Sensory-Friendly Spaces</h3>
+                        <p class="text-text-secondary mb-4">Transform your home into a calming sanctuary with practical modifications and design tips.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-primary font-medium">Free Download</span>
+                            <button class="text-primary hover:text-primary-600 font-medium transition-colors duration-300">
+                                Download Guide →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Communication Scripts -->
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1577563908411-5077b6dc7624?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Family conversation and communication" class="w-full h-48 object-cover rounded-lg mb-4" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2016/11/29/04/19/family-1867275_1280.jpg'; this.onerror=null;" />
+                        <h3 class="text-xl font-semibold text-text-primary mb-2">Difficult Conversation Scripts</h3>
+                        <p class="text-text-secondary mb-4">Ready-to-use conversation starters and scripts for challenging discussions with family, schools, and employers.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-secondary font-medium">Template Library</span>
+                            <button class="text-secondary hover:text-secondary-600 font-medium transition-colors duration-300">
+                                Access Scripts →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Access Tools -->
+                <div class="bg-gradient-to-r from-primary-50 to-secondary-50 rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-text-primary mb-6 text-center">Quick Access Tools</h3>
+                    <div class="grid md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="w-12 h-12 mx-auto mb-3 bg-primary-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-semibold text-text-primary mb-1">IEP Templates</h4>
+                            <p class="text-sm text-text-secondary">School accommodation requests</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 mx-auto mb-3 bg-secondary-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-secondary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-semibold text-text-primary mb-1">Crisis Cards</h4>
+                            <p class="text-sm text-text-secondary">De-escalation techniques</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 mx-auto mb-3 bg-accent-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-semibold text-text-primary mb-1">Local Resources</h4>
+                            <p class="text-sm text-text-secondary">Find nearby support services</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 mx-auto mb-3 bg-primary-100 rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a4 4 0 118 0v4m-4 12v-4m0 0a4 4 0 01-4-4h8a4 4 0 01-4 4z"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-semibold text-text-primary mb-1">Safety Plans</h4>
+                            <p class="text-sm text-text-secondary">Emergency response guides</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Spotlight -->
+        <section class="py-20 px-4 sm:px-6 lg:px-8 bg-surface">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+                        <span class="text-gradient-primary">Community Stories</span>
+                    </h2>
+                    <p class="text-xl text-text-secondary max-w-3xl mx-auto">
+                        Real experiences from caregivers who've walked this path before you
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Story 1 -->
+                    <div class="card">
+                        <div class="flex items-start gap-4 mb-4">
+                            <img src="https://images.pixabay.com/photo/2016/11/21/12/42/beard-1845166_1280.jpg" alt="Parent caregiver portrait" class="w-12 h-12 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3'; this.onerror=null;" />
+                            <div>
+                                <h4 class="font-semibold text-text-primary">Marcus, Father of 12-year-old with ADHD</h4>
+                                <p class="text-sm text-text-secondary">Parent for 3 years in community</p>
+                            </div>
+                        </div>
+                        <p class="text-text-secondary mb-4 italic">
+                            "The communication strategies here changed everything. Instead of constant battles over homework, 
+                            we now have a system that works for both of us. My son feels heard, and I feel equipped."
+                        </p>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm text-primary font-medium">Most helpful:</span>
+                            <span class="text-sm text-text-secondary">Daily routine templates</span>
+                        </div>
+                    </div>
+
+                    <!-- Story 2 -->
+                    <div class="card">
+                        <div class="flex items-start gap-4 mb-4">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616c9c0e8b3?q=80&w=2187&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Mother caregiver portrait" class="w-12 h-12 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+                            <div>
+                                <h4 class="font-semibold text-text-primary">Sarah, Partner of adult with autism</h4>
+                                <p class="text-sm text-text-secondary">Community member for 2 years</p>
+                            </div>
+                        </div>
+                        <p class="text-text-secondary mb-4 italic">
+                            "I was burning out trying to be everything to everyone. The self-care resources and caregiver 
+                            community helped me realize that taking care of myself isn't selfish—it's necessary."
+                        </p>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm text-secondary font-medium">Most helpful:</span>
+                            <span class="text-sm text-text-secondary">Boundary-setting workshops</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Community Stats -->
+                <div class="mt-16 bg-gradient-to-r from-primary-50 to-secondary-50 rounded-2xl p-8">
+                    <div class="grid md:grid-cols-3 gap-8 text-center">
+                        <div>
+                            <div class="text-3xl font-bold text-primary mb-2">15K+</div>
+                            <div class="text-text-secondary">Caregivers in our community</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-secondary mb-2">500+</div>
+                            <div class="text-text-secondary">Resource downloads daily</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-accent mb-2">92%</div>
+                            <div class="text-text-secondary">Feel more confident in their role</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating Crisis Support Widget -->
+    <div id="crisisWidget" class="fixed bottom-6 left-6 z-40 bg-error-500 text-white rounded-xl p-4 shadow-organic max-w-sm">
+        <div class="flex items-start gap-3">
+            <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                </svg>
+            </div>
+            <div class="flex-1">
+                <h4 class="font-semibold mb-1">Crisis Support</h4>
+                <p class="text-sm opacity-90 mb-3">Need immediate help with your loved one?</p>
+                <div class="flex gap-2">
+                    <button class="bg-white/20 text-white px-3 py-1 rounded text-sm hover:bg-white/30 transition-colors duration-300">
+                        Call 988
+                    </button>
+                    <button class="bg-white/20 text-white px-3 py-1 rounded text-sm hover:bg-white/30 transition-colors duration-300">
+                        Get Help
+                    </button>
+                </div>
+            </div>
+            <button id="closeCrisisWidget" class="text-white/70 hover:text-white transition-colors duration-300">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <svg class="h-8 w-8 mr-2" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="18" fill="white" opacity="0.1"/>
+                            <path d="M12 20c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="20" cy="16" r="2" fill="#7FB069"/>
+                            <path d="M16 24c1.1-1.3 2.5-2 4-2s2.9 0.7 4 2" stroke="#F4A261" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span class="text-xl font-bold">NeuroCalm</span>
+                    </div>
+                    <p class="text-gray-300 text-sm">Supporting caregivers in their journey of love, understanding, and advocacy.</p>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-3">Caregiver Resources</h5>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Understanding Neurodiversity</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Communication Strategies</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Advocacy Tools</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Self-Care Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-3">Community & Support</h5>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Caregiver Forums</a></li>
+                        <li><a href="professional_connect.html" class="hover:text-white transition-colors duration-300">Family Therapy</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Support Groups</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors duration-300">Local Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-3">Crisis Resources</h5>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li>National Suicide Prevention Lifeline</li>
+                        <li class="font-mono">988</li>
+                        <li>Crisis Text Line</li>
+                        <li class="font-mono">Text HOME to 741741</li>
+                        <li class="mt-3">
+                            <a href="javascript:void(0)" class="text-error-300 hover:text-error-200 transition-colors duration-300">
+                                Emergency De-escalation Guide →
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-300">
+                <p>&copy; 2025 NeuroCalm. All rights reserved. | Privacy Policy | Terms of Service</p>
+                <p class="mt-2">You're not just caring—you're changing the world, one relationship at a time.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Sensory mode toggle
+        document.getElementById('sensoryModeSelect').addEventListener('change', function() {
+            const mode = this.value;
+            const body = document.body;
+            
+            // Remove existing mode classes
+            body.classList.remove('high-contrast-mode', 'reduced-motion-mode');
+            
+            // Apply new mode
+            if (mode === 'high-contrast') {
+                body.classList.add('high-contrast-mode');
+            } else if (mode === 'reduced-motion') {
+                body.classList.add('reduced-motion-mode');
+            }
+        });
+
+        // Floating shapes animation (respects reduced motion)
+        function animateFloatingShapes() {
+            const shapes = document.querySelectorAll('[id^="floatingShape"]');
+            
+            shapes.forEach((shape, index) => {
+                const randomX = Math.random() * 20 - 10;
+                const randomY = Math.random() * 20 - 10;
+                const duration = 3000 + (index * 500);
+                
+                if (!document.body.classList.contains('reduced-motion-mode')) {
+                    shape.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${randomX}deg)`;
+                    shape.style.transition = `transform ${duration}ms ease-in-out`;
+                }
+            });
+        }
+
+        // Start floating animation
+        setInterval(animateFloatingShapes, 4000);
+
+        // Close crisis widget
+        document.getElementById('closeCrisisWidget').addEventListener('click', function() {
+            document.getElementById('crisisWidget').style.display = 'none';
+        });
+
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById("darkModeToggle");
+        const darkIcon = document.getElementById("darkIcon");
+        const lightIcon = document.getElementById("lightIcon");
+        
+        // Load preference
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark");
+            darkIcon.classList.remove("hidden");
+            lightIcon.classList.add("hidden");
+        }
+        
+        darkModeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+            
+            if (document.body.classList.contains("dark")) {
+                localStorage.setItem("theme", "dark");
+                darkIcon.classList.remove("hidden");
+                lightIcon.classList.add("hidden");
+            } else {
+                localStorage.setItem("theme", "light");
+                darkIcon.classList.add("hidden");
+                lightIcon.classList.remove("hidden");
+            }
+        });
+
+        // Add CSS for sensory modes
+        const style = document.createElement('style');
+        style.textContent = `
+            .high-contrast-mode {
+                filter: contrast(150%) brightness(110%);
+            }
+            
+            .reduced-motion-mode * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .reduced-motion-mode .animate-pulse,
+            .reduced-motion-mode .animate-ping {
+                animation: none !important;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show crisis widget after 10 seconds
+            setTimeout(() => {
+                document.getElementById('crisisWidget').style.display = 'block';
+            }, 10000);
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
